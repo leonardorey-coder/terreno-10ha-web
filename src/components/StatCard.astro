@@ -1,0 +1,7 @@
+---
+const { k, v } = Astro.props as { k: string; v: string };
+---
+<div class="glass p-4 min-w-0 sm:min-w-[140px] text-center break-words" data-reveal>
+  <div class="text-2xl font-semibold text-white break-words whitespace-normal">{v}</div>
+  <div class="text-white/70 text-sm mt-1 break-words whitespace-normal">{k}</div>
+</div>

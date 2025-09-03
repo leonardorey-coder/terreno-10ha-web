@@ -1,0 +1,859 @@
+---
+import '../styles/tailwind.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import StatCard from '../components/StatCard.astro';
+import GlassCard from '../components/GlassCard.astro';
+import { hero, highlights, features, gallery, mapa, contacto, faq, pdfs } from '../data/terreno';
+---
+
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{hero.titulo} — {hero.subtitulo}</title>
+    <meta name="description" content="Inversión en tierra con plusvalía en [zona]." />
+  </head>
+  <body class="bg-ink text-white selection:bg-primary/40 relative">
+    <!-- Imagen de fondo del body -->
+    <div aria-hidden class="fixed inset-0 -z-20">
+      <img src="/hero.jpg" alt="Fondo" class="w-full h-full object-cover opacity-20" />
+      <div class="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/80 to-ink/90"></div>
+    </div>
+    <!-- Patrón de grid superpuesto -->
+    <div aria-hidden class="fixed inset-0 -z-10 bg-grid bg-[size:24px_24px] opacity-30"></div>
+
+    <Navbar />
+
+    <!-- CONTENEDOR DE STACKING -->
+    <main class="relative">
+      <!--
+        Scroll stacking: cada pane es sticky y ocupa pantalla completa.
+        El contenedor es "alto" para permitir el apilado.
+      -->
+      <section class="relative h-[400vh]">
+        <!-- Pane 1: HERO -->
+        <div class="stack-pane sticky top-0 h-screen z-[10] w-full">
+          <div class="absolute inset-0 w-full h-full">
+            <img src={hero.imagen} alt="Hero" class="w-full h-full object-cover opacity-70" />
+            <div class="absolute inset-0 bg-gradient-to-b from-ink/40 to-ink/90"></div>
+          </div>
+          <div class="relative z-10 h-full w-full flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-32 pb-20 md:pt-12 md:pb-12">
+            <div class="w-full max-w-7xl mx-auto text-center max-h-[calc(100vh-13rem)] md:max-h-[calc(100vh-6rem)] overflow-y-auto scroll-container py-6">
+              
+              <!-- Título principal centrado y vendible -->
+              <div class="mb-12 pt-4" data-reveal>
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 border border-primary/50 text-primary text-sm font-medium mb-6">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                  </svg>
+                  OPORTUNIDAD DE INVERSIÓN ÚNICA
+                </div>
+                
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6">
+                  <span class="bg-gradient-to-r from-white via-primary/90 to-white bg-clip-text text-transparent block animate-blur-fade-1 mb-2">
+                    Terreno Premium
+                  </span>
+                  <span class="text-white/90 text-2xl sm:text-4xl lg:text-5xl font-semibold block animate-blur-fade-2">
+                    10 Hectáreas en Francisco May
+                  </span>
+                </h1>
+                
+                <p class="text-xl sm:text-2xl text-white/80 mb-8 max-w-4xl mx-auto leading-relaxed animate-blur-fade-3">
+                  La ubicación estratégica que estabas buscando para tu próximo proyecto de inversión. 
+                  <span class="text-primary font-semibold">Documentación 100% en regla</span> y listo para desarrollar.
+                </p>
+
+                <!-- Precio destacado -->
+                <div class="mb-8">
+                  <div class="inline-flex flex-col sm:flex-row items-center gap-4 glass p-6 rounded-2xl">
+                    <div class="text-center sm:text-left">
+                      <p class="text-white/70 text-sm mb-1">Precio de oportunidad</p>
+                      <p class="text-4xl sm:text-5xl font-bold text-primary">{hero.precioDesde}</p>
+                      <p class="text-white/60 text-sm">Financiamiento disponible</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                      <a href="https://www.iadmexico.mx/terreno/en-venta/se-vende-terreno-titulado-de-10-hectareas-en-zona-agropecuaria-fco-may/240902" target="_blank" rel="noopener noreferrer" class="px-8 py-4 bg-gradient-to-r from-primary to-green-600 text-ink font-bold rounded-xl hover:shadow-lg hover:shadow-primary/25 transition-all transform hover:scale-105 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd"></path>
+                        </svg>
+                        Ver en IAD México
+                      </a>
+                      <a href="#contacto" class="px-8 py-4 border-2 border-primary text-primary font-semibold rounded-xl hover:bg-primary/10 transition-all">
+                        Contactar Ahora
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Highlights en grid horizontal -->
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8 max-w-4xl mx-auto" data-reveal>
+                {highlights.map(h => <StatCard k={h.k} v={h.v} />)}
+              </div>
+
+              <!-- Características principales -->
+              <div class="grid sm:grid-cols-3 gap-4 max-w-6xl mx-auto" data-reveal>
+                {hero.bullets.map(bullet => (
+                  <div class="glass p-4 text-center group hover:bg-white/15 transition-all">
+                    <div class="w-3 h-3 bg-primary rounded-full mx-auto mb-2"></div>
+                    <p class="text-white/90 text-sm font-medium">{bullet}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pane 2: CARACTERÍSTICAS -->
+        <div id="caracteristicas" class="stack-pane sticky top-0 h-screen z-[20] w-full">
+          <div class="absolute inset-0 w-full h-full">
+            <img src="/gallery-1.jpg" alt="Características del terreno" class="w-full h-full object-cover opacity-60" />
+            <div class="absolute inset-0 bg-gradient-to-b from-primary/30 via-ink/70 to-ink/90"></div>
+            <div class="absolute inset-0 bg-[linear-gradient(120deg,rgba(22,163,74,.3),rgba(11,18,32,.7))]"></div>
+          </div>
+          <div class="relative z-10 h-full w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center pt-24 pb-20 md:pt-8 md:pb-12">
+            <div class="w-full flex flex-col gap-8 max-h-[calc(100vh-11rem)] md:max-h-[calc(100vh-5rem)] overflow-y-auto py-4 scroll-container">
+              <div class="text-center" data-reveal>
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-2">Potencial y ventajas</h2>
+                <p class="text-white/80 text-lg">El terreno ofrece condiciones ideales para desarrollo con alta demanda en la zona.</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {features.map(f => <GlassCard title={f.title} text={f.text} />)}
+                </div>
+                <div class="glass p-4 md:p-6 backdrop-blur-lg bg-white/15" data-reveal>
+                <h3 class="text-white font-bold text-base md:text-lg mb-4">Resumen</h3>
+                <ul class="space-y-2 text-white/95 text-sm md:text-base">
+                  <li class="flex items-start">
+                    <span class="text-primary mr-2">•</span>
+                    <span>Accesos y vialidades cercanas</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-primary mr-2">•</span>
+                    <span>Uso de suelo favorable</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-primary mr-2">•</span>
+                    <span>Entorno natural y turístico</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-primary mr-2">•</span>
+                    <span>Documentación en regla</span>
+                  </li>
+                </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pane 3: GALERÍA -->
+        <div id="galeria" class="stack-pane sticky top-0 h-screen z-[30] w-full">
+          <div class="absolute inset-0 w-full h-full">
+            <div class="w-full h-full bg-ink"></div>
+          </div>
+          <div class="relative z-10 h-full w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center pt-24 pb-16 md:pt-8 md:pb-8">
+            <div class="w-full flex flex-col gap-8 max-h-[calc(100vh-11rem)] md:max-h-[calc(100vh-5rem)] overflow-y-auto scroll-container py-4">
+              <div class="text-center md:pt-8" data-reveal>
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-2">Galería</h2>
+                <p class="text-white/80 text-lg">Explora las características del terreno</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                {gallery.map((src, index) => (
+                  <figure class="glass overflow-hidden group cursor-pointer relative" data-reveal onclick={`openImageModal('${src}', 'Vista ${index + 1}')`}>
+                    <img src={src} alt={`Foto del terreno ${index + 1}`} class="w-full h-48 md:h-64 object-cover group-hover:scale-110 transition-transform duration-500" />
+                    <!-- Degradado siempre visible -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                    <!-- Contenedor de texto con animación -->
+                    <div class="absolute bottom-2 left-4 right-4 text-white">
+                      <!-- Título que se desliza hacia arriba en hover -->
+                      <h3 class="font-semibold text-sm md:text-base transition-transform duration-300 group-hover:-translate-y-4">{`Vista ${index + 1}`}</h3>
+                      <!-- Texto que aparece en hover -->
+                      <p class="text-xs md:text-sm text-white/80 opacity-0 group-hover:opacity-100 transition-all duration-300 -mt-1">Click para ampliar</p>
+                    </div>
+                  </figure>
+                ))}
+              </div>
+
+              <!-- Información adicional con animación -->
+              <div class="grid md:grid-cols-2 gap-6 mt-8">
+                <div class="glass p-6 group hover:bg-white/15 transition-colors duration-300" data-reveal>
+                  <h3 class="text-white font-semibold text-lg mb-3 flex items-center gap-2">
+                    <div class="w-2 h-2 bg-primary rounded-full"></div>
+                    Características del terreno
+                  </h3>
+                  <ul class="space-y-2 text-white/80 text-sm">
+                    <li>• Acceso por camino rural en buenas condiciones</li>
+                    <li>• Topografía mixta con áreas planas y elevaciones</li>
+                    <li>• Vegetación natural preservada</li>
+                    <li>• Vista panorámica de la zona</li>
+                  </ul>
+                </div>
+                <div class="glass p-6 group hover:bg-white/15 transition-colors duration-300" data-reveal>
+                  <h3 class="text-white font-semibold text-lg mb-3 flex items-center gap-2">
+                    <div class="w-2 h-2 bg-primary rounded-full"></div>
+                    Potencial de desarrollo
+                  </h3>
+                  <ul class="space-y-2 text-white/80 text-sm">
+                    <li>• Ideal para proyectos eco-turísticos</li>
+                    <li>• Desarrollo habitacional de baja densidad</li>
+                    <li>• Cabañas y glamping</li>
+                    <li>• Actividades recreativas y deportivas</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIONES NORMALES (post-stacking) -->
+      <section id="ubicacion" class="relative z-0 py-24">
+        <!-- Fondo con gradiente -->
+        <div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/10"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- Título principal -->
+          <div class="text-center mb-16" data-reveal>
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Ubicación Estratégica</h2>
+            <p class="text-xl text-white/90 max-w-3xl mx-auto">Posicionado en una zona de alto crecimiento y conectividad excepcional</p>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-12 items-start">
+            <!-- Información de ubicación -->
+            <div class="space-y-8">
+              <!-- Ventajas de ubicación -->
+              <div class="glass p-8 backdrop-blur-lg bg-white/10" data-reveal>
+                <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                  <div class="bg-primary p-2 rounded-lg">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                  </div>
+                  Ventajas de ubicación
+                </h3>
+                <div class="grid gap-4">
+                  <div class="flex items-start gap-4">
+                    <div class="bg-green-500 w-3 h-3 rounded-full mt-1.5 flex-shrink-0"></div>
+                    <div>
+                      <h4 class="text-white font-semibold">Proximidad a Cancún</h4>
+                      <p class="text-white/80 text-sm">Acceso directo a uno de los destinos turísticos más importantes de México</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-4">
+                    <div class="bg-blue-500 w-3 h-3 rounded-full mt-1.5 flex-shrink-0"></div>
+                    <div>
+                      <h4 class="text-white font-semibold">Conexión Tren Maya</h4>
+                      <p class="text-white/80 text-sm">Estratégicamente ubicado cerca de la ruta del Tren Maya</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-4">
+                    <div class="bg-purple-500 w-3 h-3 rounded-full mt-1.5 flex-shrink-0"></div>
+                    <div>
+                      <h4 class="text-white font-semibold">Crecimiento Urbano</h4>
+                      <p class="text-white/80 text-sm">Zona en expansión con alta demanda inmobiliaria</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Distancias y accesos -->
+              <div class="glass p-8 backdrop-blur-lg bg-white/10" data-reveal>
+                <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+                  <div class="bg-primary p-2 rounded-lg">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                  </div>
+                  Distancias y accesos
+                </h3>
+                <div class="space-y-4">
+                  <div class="flex items-center justify-between p-4 bg-white/5 rounded-lg">
+                    <div class="flex items-center gap-3">
+                      <div class="bg-primary/20 p-2 rounded-lg">
+                        <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                        </svg>
+                      </div>
+                      <span class="text-white">Centro de Cancún</span>
+                    </div>
+                    <span class="text-primary font-semibold">45 min</span>
+                  </div>
+                  <div class="flex items-center justify-between p-4 bg-white/5 rounded-lg">
+                    <div class="flex items-center gap-3">
+                      <div class="bg-primary/20 p-2 rounded-lg">
+                        <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                          <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path>
+                        </svg>
+                      </div>
+                      <span class="text-white">Aeropuerto Internacional</span>
+                    </div>
+                    <span class="text-primary font-semibold">35 min</span>
+                  </div>
+                  <div class="flex items-center justify-between p-4 bg-white/5 rounded-lg">
+                    <div class="flex items-center gap-3">
+                      <div class="bg-primary/20 p-2 rounded-lg">
+                        <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 0l-2 2a1 1 0 101.414 1.414L8 10.414l1.293 1.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                      </div>
+                      <span class="text-white">Estación Tren Maya</span>
+                    </div>
+                    <span class="text-primary font-semibold">25 min</span>
+                  </div>
+                  <div class="flex items-center justify-between p-4 bg-white/5 rounded-lg">
+                    <div class="flex items-center gap-3">
+                      <div class="bg-primary/20 p-2 rounded-lg">
+                        <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M9.504 1.132a1 1 0 01.992 0l1.75 1a1 1 0 11-.992 1.736L10 3.152l-1.254.716a1 1 0 11-.992-1.736l1.75-1zM5.618 4.504a1 1 0 01-.372 1.364L5.016 6l.23.132a1 1 0 11-.992 1.736L3 7.723V8a1 1 0 01-2 0V6a.996.996 0 01.52-.878l1.734-.99a1 1 0 011.364.372zm8.764 0a1 1 0 011.364-.372l1.734.99A.996.996 0 0118 6v2a1 1 0 11-2 0v-.277l-1.254.145a1 1 0 11-.992-1.736L14.984 6l-.23-.132a1 1 0 01-.372-1.364zm-7 4a1 1 0 011.364-.372L10 8.848l1.254-.716a1 1 0 11.992 1.736L11 10.723V12a1 1 0 11-2 0v-1.277l-1.246-.855a1 1 0 01-.372-1.364zM3 11a1 1 0 011 1v1.277l1.246.855a1 1 0 11-.992 1.736l-1.75-1A1 1 0 012 14v-2a1 1 0 011-1zm14 0a1 1 0 011 1v2a1 1 0 01-.504.868l-1.75 1a1 1 0 11-.992-1.736L16 13.277V12a1 1 0 011-1zm-9.618 5.504a1 1 0 011.364-.372l.254.145V16a1 1 0 112 0v.277l.254-.145a1 1 0 11.992 1.736l-1.75 1a.996.996 0 01-.992 0l-1.75-1a1 1 0 01-.372-1.364z" clip-rule="evenodd"></path>
+                        </svg>
+                      </div>
+                      <span class="text-white">Zona Hotelera</span>
+                    </div>
+                    <span class="text-primary font-semibold">50 min</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Servicios y infraestructura -->
+              <div class="glass p-8 backdrop-blur-lg bg-white/10" data-reveal>
+                <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+                  <div class="bg-primary p-2 rounded-lg">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                    </svg>
+                  </div>
+                  Servicios e infraestructura
+                </h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div class="p-6">
+                    <div class="flex items-center gap-2 mb-4">
+                      <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                      <h4 class="text-white font-semibold text-lg">Infraestructura Disponible</h4>
+                    </div>
+                    <ul class="space-y-3 text-white/90">
+                      <li class="flex items-center gap-3">
+                        <svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="text-sm">Carretera pavimentada</span>
+                      </li>
+                      <li class="flex items-center gap-3">
+                        <svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="text-sm">Telefonía móvil</span>
+                      </li>
+                      <li class="flex items-center gap-3">
+                        <svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="text-sm">Internet satelital</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="p-6">
+                    <div class="flex items-center gap-2 mb-4">
+                      <div class="w-2 h-2 bg-amber-500 rounded-full"></div>
+                      <h4 class="text-white font-semibold text-lg">Servicios en Gestión</h4>
+                    </div>
+                    <ul class="space-y-3 text-white/90">
+                      <li class="flex items-center gap-3">
+                        <svg class="w-4 h-4 text-amber-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        <span class="text-sm">Energía eléctrica: Solicitud a CFE</span>
+                      </li>
+                      <li class="flex items-center gap-3">
+                        <svg class="w-4 h-4 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM7 3H5a2 2 0 00-2 2v12a4 4 0 004 4h2m-6-4h2m2-5h9m0 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        <span class="text-sm">Agua potable: Pozo artesiano</span>
+                      </li>
+                      <li class="flex items-center gap-3">
+                        <svg class="w-4 h-4 text-purple-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                        </svg>
+                        <span class="text-sm">Fibra óptica: En expansión</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mapa mejorado -->
+            <div class="space-y-6">
+              <div class="glass overflow-hidden backdrop-blur-lg bg-white/10" data-reveal>
+                <div class="p-4 border-b border-white/10">
+                  <h3 class="text-white font-semibold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                    </svg>
+                    Francisco May, Lázaro Cárdenas, Q. Roo
+                  </h3>
+                  <p class="text-white/70 text-sm mt-1">Ubicación exacta disponible bajo solicitud</p>
+                </div>
+                <iframe
+                  src={mapa.embedUrl}
+                  loading="lazy" style="border:0;" class="w-full h-[420px]" allowfullscreen>
+                </iframe>
+              </div>
+
+              <!-- Call to action -->
+              <div class="glass p-6 backdrop-blur-lg bg-gradient-to-r from-primary/20 to-primary/10 border border-primary/30" data-reveal>
+                <div class="text-center">
+                  <h4 class="text-white font-bold text-lg mb-2">¿Quieres conocer el terreno?</h4>
+                  <p class="text-white/90 text-sm mb-4">Organizamos visitas guiadas para que puedas evaluar personalmente la ubicación</p>
+                  <a href="#contacto" class="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a1 1 0 011-1h6a1 1 0 011 1v4m-6 9l4-4m0 0l4-4m-4 4H3"></path>
+                    </svg>
+                    Agendar visita
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="documentos" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="text-4xl md:text-5xl font-bold mb-8" data-reveal>Documentos</h2>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {pdfs.map((doc, index) => (
+              <article class="glass p-6 space-y-4" data-reveal>
+                <header class="flex items-center justify-between">
+                  <h3 class="text-white font-semibold text-lg">{doc.title}</h3>
+                  <a class="text-sm underline text-white/80 hover:text-white transition-colors" href={doc.href} target="_blank" rel="noopener">Abrir en pestaña nueva</a>
+                </header>
+                
+                <!-- Contenedor del visor con fondo oscuro elegante -->
+                <div class="relative group">
+                  <div class="rounded-xl overflow-hidden border border-white/20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4">
+                    <!-- Overlay con botón de vista -->
+                    <div id={`pdf-overlay-${index}`} class="absolute inset-0 bg-black/40 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10 rounded-xl">
+                      <button 
+                        onclick={`(function(){const f=document.getElementById('pdf-viewer-${index}');const o=document.getElementById('pdf-overlay-${index}');if(f){f.style.pointerEvents='auto';try{f.focus();}catch(e){} } if(o){o.style.opacity='0'; o.style.pointerEvents='none';}})();`}
+                        class="bg-white/20 backdrop-blur-sm border border-white/30 rounded-full p-4 text-white hover:bg-white/30 transition-all transform hover:scale-110"
+                        title="Hacer clic para interactuar con el documento"
+                      >
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                      </button>
+                    </div>
+                    
+                    <!-- iframe del documento -->
+                    <iframe 
+                      id={`pdf-viewer-${index}`}
+                      src={doc.href} 
+                      class="w-full h-[480px] rounded-lg bg-white pointer-events-none transition-all" 
+                      loading="lazy"
+                      style="filter: contrast(0.95) brightness(0.98);"
+                    ></iframe>
+                  </div>
+                  
+                  <!-- Indicador de interacción -->
+                  <div class="absolute top-2 right-2 bg-primary/20 text-primary px-2 py-1 rounded-full text-xs font-medium border border-primary/40">
+                    <svg class="w-3 h-3 inline mr-1" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M18 8a6 6 0 01-7.743 5.743L10 14l-1 1-1 1H6v2H2v-4l4.257-4.257A6 6 0 1118 8zm-6-4a1 1 0 100 2 2 2 0 012 2 1 1 0 102 0 4 4 0 00-4-4z" clip-rule="evenodd"></path>
+                    </svg>
+                    Clic para ver
+                  </div>
+                </div>
+                
+                <div class="flex items-center gap-2 text-white/70 text-sm">
+                  <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                  </svg>
+                  <span>Pasa el cursor sobre el documento y haz clic en el ícono para interactuar. En móvil, toca para activar.</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="text-3xl font-semibold mb-8" data-reveal>Preguntas frecuentes</h2>
+          <div class="grid gap-4">
+            {faq.map(item => (
+              <details class="glass p-5" data-reveal>
+                <summary class="cursor-pointer text-white font-medium">{item.q}</summary>
+                <p class="mt-2 text-white/80">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="contacto" class="py-24 relative">
+        <!-- Fondo con patrón -->
+        <div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-ink to-primary/5"></div>
+        <div class="absolute inset-0 bg-grid bg-[size:32px_32px] opacity-20"></div>
+        
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- Título principal -->
+          <div class="text-center mb-16" data-reveal>
+            <h2 class="text-4xl md:text-6xl font-bold text-white mb-4">¿Listo para invertir?</h2>
+            <p class="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto">Tu oportunidad te está esperando. Contacta ahora y asegura esta inversión premium.</p>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Lado izquierdo: Información y beneficios -->
+            <div class="space-y-8" data-reveal>
+              <div class="glass p-8 backdrop-blur-lg bg-white/10">
+                <h3 class="text-2xl font-bold text-white mb-6">🏆 ¿Por qué actuar ahora?</h3>
+                <div class="space-y-4">
+                  <div class="flex items-start gap-3">
+                    <div class="bg-primary w-2 h-2 rounded-full mt-2 flex-shrink-0"></div>
+                    <p class="text-white/90">Precio especial por tiempo limitado</p>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <div class="bg-primary w-2 h-2 rounded-full mt-2 flex-shrink-0"></div>
+                    <p class="text-white/90">Documentación completa y en regla</p>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <div class="bg-primary w-2 h-2 rounded-full mt-2 flex-shrink-0"></div>
+                    <p class="text-white/90">Zona de alta plusvalía comprobada</p>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <div class="bg-primary w-2 h-2 rounded-full mt-2 flex-shrink-0"></div>
+                    <p class="text-white/90">Asesoría especializada sin costo</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Datos de contacto directo -->
+              <div class="glass p-6 backdrop-blur-lg bg-white/10">
+                <h4 class="text-lg font-semibold text-white mb-4">📞 Contacto directo</h4>
+                <div class="space-y-3">
+                  <div class="flex items-center gap-3">
+                    <div class="bg-primary/20 p-2 rounded-lg">
+                      <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                      </svg>
+                    </div>
+                    <span class="text-white/90">{contacto.telefono}</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="bg-primary/20 p-2 rounded-lg">
+                      <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                      </svg>
+                    </div>
+                    <span class="text-white/90">{contacto.email}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lado derecho: Botones de contacto -->
+            <div class="space-y-6" data-reveal>
+              <div class="glass p-8 backdrop-blur-lg bg-white/10">
+                <h3 class="text-2xl font-bold text-white mb-6 text-center">Contacta ahora</h3>
+                <div class="space-y-4">
+                  <!-- WhatsApp -->
+                  <a
+                    href={`https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(contacto.waTemplate)}`}
+                    target="_blank" rel="noopener"
+                    class="group flex items-center justify-center gap-4 w-full py-4 px-6 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 rounded-xl transition-all duration-300 transform hover:scale-105"
+                  >
+                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                    </svg>
+                    <span class="text-white font-semibold text-lg">WhatsApp</span>
+                    <svg class="w-5 h-5 text-white group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                  </a>
+
+                  <!-- Llamada telefónica -->
+                  <a
+                    href={`tel:${contacto.telefono}`}
+                    class="group flex items-center justify-center gap-4 w-full py-4 px-6 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 rounded-xl transition-all duration-300 transform hover:scale-105"
+                  >
+                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                    </svg>
+                    <span class="text-white font-semibold text-lg">Llamar ahora</span>
+                    <svg class="w-5 h-5 text-white group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                  </a>
+
+                  <!-- Email -->
+                  <a
+                    href={`mailto:${contacto.email}?subject=${encodeURIComponent(contacto.emailSubject)}&body=${encodeURIComponent(contacto.emailBody)}`}
+                    class="group flex items-center justify-center gap-4 w-full py-4 px-6 bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 rounded-xl transition-all duration-300 transform hover:scale-105"
+                  >
+                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                      <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                    </svg>
+                    <span class="text-white font-semibold text-lg">Enviar Email</span>
+                    <svg class="w-5 h-5 text-white group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                  </a>
+
+                  <!-- Enlace oficial IAD México -->
+                  <div class="border-t border-white/20 pt-4 mt-4">
+                    <a
+                      href="https://www.iadmexico.mx/terreno/en-venta/se-vende-terreno-titulado-de-10-hectareas-en-zona-agropecuaria-fco-may/240902"
+                      target="_blank" rel="noopener noreferrer"
+                      class="group flex items-center justify-center gap-4 w-full py-4 px-6 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 rounded-xl transition-all duration-300 transform hover:scale-105"
+                    >
+                      <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd"></path>
+                      </svg>
+                      <span class="text-white font-semibold text-lg">Ver en IAD México</span>
+                      <svg class="w-5 h-5 text-white group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                      </svg>
+                    </a>
+                    <p class="text-center text-white/60 text-xs mt-2">Sitio oficial de la inmobiliaria</p>
+                  </div>
+                </div>
+
+                <!-- Llamada a la acción urgente -->
+                <div class="mt-8 p-6 bg-gradient-to-r from-primary/20 to-primary/10 rounded-xl border border-primary/40 relative overflow-hidden">
+                  <div class="absolute inset-0 bg-gradient-to-r from-primary/5 to-primary/10"></div>
+                  <div class="relative text-center">
+                    <div class="flex items-center justify-center gap-2 mb-3">
+                      <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                      </svg>
+                      <p class="text-primary font-bold text-base tracking-wide">OPORTUNIDAD EXCLUSIVA</p>
+                    </div>
+                    <p class="text-white font-semibold text-lg mb-2">Disponible a venta por pocos meses</p>
+                    <p class="text-white/90 text-sm mb-1">Solo queda este terreno disponible en esta ubicación estratégica</p>
+                    <p class="text-primary text-sm font-medium">Consulta condiciones especiales de financiamiento con el asesor de ventas</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+
+    <!-- Modal para ampliar imágenes -->
+    <div id="imageModal" class="fixed inset-0 z-[200] bg-black/90 backdrop-blur-sm opacity-0 invisible transition-all duration-300 flex items-center justify-center p-4">
+      <div class="relative max-w-4xl w-full max-h-full flex flex-col">
+        <!-- Botón cerrar -->
+        <button onclick="closeImageModal()" class="absolute -top-12 right-0 text-white hover:text-primary transition-colors z-10">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+        <!-- Contenedor de imagen -->
+        <div class="glass overflow-hidden rounded-2xl">
+          <img id="modalImage" src="" alt="" class="w-full h-auto max-h-[80vh] object-contain" />
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/_astro/empty.js"></script>
+    <script type="module">
+      import { mountReveals, mountStacking } from '/src/scripts/reveal.ts';
+      mountReveals(); mountStacking();
+      
+      // Aplica animación a elementos revelados
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('[data-reveal]').forEach((el) => {
+          el.classList.add('opacity-0', 'translate-y-4');
+        });
+        const io = new IntersectionObserver((entries)=>{
+          entries.forEach(e=>{
+            if(e.isIntersecting){
+              e.target.classList.remove('opacity-0','translate-y-4');
+              e.target.classList.add('animate-reveal-up');
+            }
+          })
+        },{threshold:.15});
+        document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+
+        // Control de scroll interno por sección
+        const stackPanes = document.querySelectorAll('.stack-pane');
+        const scrollContainers = document.querySelectorAll('.scroll-container');
+        let currentActivePane = null;
+
+        function updateScrollState() {
+          const viewportHeight = window.innerHeight;
+          const scrollY = window.scrollY;
+          
+          stackPanes.forEach((pane, index) => {
+            const rect = pane.getBoundingClientRect();
+            const isAtTop = rect.top <= 50 && rect.bottom >= viewportHeight * 0.5;
+            
+            if (isAtTop && currentActivePane !== pane) {
+              currentActivePane = pane;
+              
+              // Actualizar estado de todos los contenedores
+              scrollContainers.forEach(container => {
+                if (pane.contains(container)) {
+                  container.classList.add('scroll-enabled');
+                  container.style.overflowY = 'auto';
+                } else {
+                  container.classList.remove('scroll-enabled');
+                  container.style.overflowY = 'hidden';
+                }
+              });
+            }
+          });
+        }
+
+        // Escuchar scroll y resize
+        let scrollTimeout;
+        window.addEventListener('scroll', () => {
+          clearTimeout(scrollTimeout);
+          scrollTimeout = setTimeout(updateScrollState, 10);
+        });
+        
+        window.addEventListener('resize', updateScrollState);
+        
+        // Inicial
+        updateScrollState();
+
+        // Control inteligente de scroll en contenedores
+        scrollContainers.forEach(container => {
+          container.addEventListener('wheel', (e) => {
+            if (!container.classList.contains('scroll-enabled')) {
+              // Si el contenedor no está activo, prevenir solo su scroll interno
+              // pero permitir que el scroll continúe en la página
+              e.stopPropagation();
+              return;
+            }
+            
+            // Si está activo, verificar si necesitamos pasar el scroll a la página
+            const { scrollTop, scrollHeight, clientHeight } = container;
+            const isAtTop = scrollTop === 0;
+            const isAtBottom = scrollTop + clientHeight >= scrollHeight - 1;
+            
+            // Si scroll hacia arriba y estamos al top, o scroll hacia abajo y estamos al bottom
+            // permitir que el scroll pase a la página
+            if ((e.deltaY < 0 && isAtTop) || (e.deltaY > 0 && isAtBottom)) {
+              // No prevenir, permitir scroll de página
+              return;
+            }
+          }, { passive: false });
+
+          container.addEventListener('touchstart', (e) => {
+            if (!container.classList.contains('scroll-enabled')) {
+              container.startY = e.touches[0].clientY;
+            }
+          }, { passive: true });
+
+          container.addEventListener('touchmove', (e) => {
+            if (!container.classList.contains('scroll-enabled')) {
+              e.stopPropagation();
+              return;
+            }
+            
+            // Lógica similar para touch
+            const { scrollTop, scrollHeight, clientHeight } = container;
+            const isAtTop = scrollTop === 0;
+            const isAtBottom = scrollTop + clientHeight >= scrollHeight - 1;
+            const currentY = e.touches[0].clientY;
+            const deltaY = container.startY - currentY;
+            
+            if ((deltaY < 0 && isAtTop) || (deltaY > 0 && isAtBottom)) {
+              return;
+            }
+            
+            container.startY = currentY;
+          }, { passive: false });
+        });
+
+        // Funciones para el modal de imágenes
+        window.openImageModal = function(src, title) {
+          const modal = document.getElementById('imageModal');
+          const modalImage = document.getElementById('modalImage');
+          
+          modalImage.src = src;
+          modalImage.alt = title;
+          
+          modal.classList.remove('opacity-0', 'invisible');
+          document.body.style.overflow = 'hidden';
+        };
+
+        window.closeImageModal = function() {
+          const modal = document.getElementById('imageModal');
+          modal.classList.add('opacity-0', 'invisible');
+          document.body.style.overflow = '';
+        };
+
+        // Cerrar modal con ESC
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            window.closeImageModal();
+          }
+        });
+
+        // Cerrar modal al hacer click fuera de la imagen
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+          if (e.target.id === 'imageModal') {
+            window.closeImageModal();
+          }
+        });
+      });
+    </script>
+
+    <style>
+      /* Ajustes específicos del stacking */
+      .stack-pane { 
+        will-change: transform;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        isolation: isolate;
+        contain: layout style paint;
+      }
+      
+      /* Control de scroll interno */
+      .scroll-container {
+        transition: opacity 0.3s ease;
+      }
+      
+      .scroll-container:not(.scroll-enabled) {
+        opacity: 0.95;
+      }
+      
+      .scroll-container.scroll-enabled {
+        opacity: 1;
+      }
+      
+      /* Indicador visual sutil para sección activa */
+      .scroll-container.scroll-enabled::-webkit-scrollbar {
+        width: 6px;
+      }
+      
+      .scroll-container.scroll-enabled::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+      }
+      
+      .scroll-container.scroll-enabled::-webkit-scrollbar-thumb {
+        background: rgba(22, 163, 74, 0.6);
+        border-radius: 3px;
+      }
+      
+      .scroll-container.scroll-enabled::-webkit-scrollbar-thumb:hover {
+        background: rgba(22, 163, 74, 0.8);
+      }
+      
+      /* Evita saltos de scroll en iOS */
+      html, body { height: 100%; }
+    </style>
+  </body>
+</html>

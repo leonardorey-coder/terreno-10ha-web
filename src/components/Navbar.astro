@@ -1,0 +1,77 @@
+---
+const links = [
+  { href: "#caracteristicas", label: "Características" },
+  { href: "#galeria", label: "Galería" },
+  { href: "#ubicacion", label: "Ubicación" },
+  { href: "#documentos", label: "Documentos" },
+  { href: "#contacto", label: "Contacto" },
+];
+---
+<nav id="site-nav" class="fixed inset-x-0 top-0 z-[100] mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-4">
+  <div class="glass flex items-center justify-between px-4 py-3">
+    <a href="#" class="flex items-center gap-2">
+      <img src="/logo.svg" alt="Logo" class="h-8 w-8" />
+      <span class="font-semibold text-white">Terreno 10 ha · Francisco May</span>
+    </a>
+    <!-- Desktop links -->
+    <div class="hidden md:flex gap-6 text-white/90">
+      {links.map(l => <a class="hover:text-white" href={l.href}>{l.label}</a>)}
+    </div>
+    <!-- Mobile hamburger -->
+    <button id="menu-toggle" class="md:hidden relative h-10 w-10 group" aria-label="Abrir menú" aria-expanded="false">
+      <span class="absolute left-1/2 top-1/2 block h-[2px] w-6 -translate-x-1/2 -translate-y-2 bg-white transition-all duration-300"></span>
+      <span class="absolute left-1/2 top-1/2 block h-[2px] w-6 -translate-x-1/2 bg-white transition-all duration-300"></span>
+      <span class="absolute left-1/2 top-1/2 block h-[2px] w-6 -translate-x-1/2 translate-y-2 bg-white transition-all duration-300"></span>
+    </button>
+  </div>
+  <!-- Mobile panel -->
+  <div id="mobile-panel" class="md:hidden glass mx-4 mt-2 overflow-hidden max-h-0 transition-[max-height] duration-300 opacity-0 invisible">
+    <div class="flex flex-col px-4 py-3 text-white/90">
+      {links.map(l => <a class="py-2 border-b border-white/10 last:border-b-0 hover:text-white" href={l.href}>{l.label}</a>)}
+    </div>
+  </div>
+  <script>
+    const nav = document.getElementById('site-nav');
+    const btn = document.getElementById('menu-toggle');
+    const panel = document.getElementById('mobile-panel');
+    if (btn && panel && nav) {
+      btn.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+        if (open) {
+          panel.classList.remove('opacity-0', 'invisible');
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+        } else {
+          panel.style.maxHeight = '0px';
+          setTimeout(() => {
+            panel.classList.add('opacity-0', 'invisible');
+          }, 300);
+        }
+      });
+      
+      // Cerrar menú al hacer click en enlaces
+      panel.addEventListener('click', (e) => {
+        if (e.target && (e.target as HTMLElement).tagName === 'A') {
+          nav.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          panel.style.maxHeight = '0px';
+          setTimeout(() => {
+            panel.classList.add('opacity-0', 'invisible');
+          }, 300);
+        }
+      });
+    }
+  </script>
+  <style>
+    /* Hamburger morph to X when nav has .open */
+    #site-nav.open #menu-toggle span:nth-child(1) {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+    #site-nav.open #menu-toggle span:nth-child(2) {
+      opacity: 0;
+    }
+    #site-nav.open #menu-toggle span:nth-child(3) {
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+  </style>
+</nav>

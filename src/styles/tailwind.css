@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Utilidades de glassmorphism */
+.glass {
+  @apply bg-white/10 backdrop-blur-md border border-glass rounded-2xl shadow-glass;
+}
+
+/* Mejora de enfoque para accesibilidad */
+:focus-visible { outline: 3px solid theme('colors.primary'); outline-offset: 3px; }
