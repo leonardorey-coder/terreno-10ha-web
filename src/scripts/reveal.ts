@@ -14,15 +14,10 @@ export function mountReveals() {
   els.forEach(el => io.observe(el));
 }
 
-// Efecto "scroll stacking": cada .stack-pane es sticky y apilada por z-index
-export function mountStacking() {
-  // no necesita JS si usamos position: sticky; pero aquí podríamos
-  // ajustar clases dinámicas si hiciera falta.
-}
+// Scroll stacking effect removed - now using regular sections
 
 if (typeof window !== 'undefined') {
   window.addEventListener('DOMContentLoaded', () => {
     mountReveals();
-    mountStacking();
   });
 }

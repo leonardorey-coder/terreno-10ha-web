@@ -15,31 +15,20 @@ import { hero, highlights, features, gallery, mapa, contacto, faq, pdfs } from '
     <meta name="description" content="Inversión en tierra con plusvalía en [zona]." />
   </head>
   <body class="bg-ink text-white selection:bg-primary/40 relative">
-    <!-- Imagen de fondo del body -->
-    <div aria-hidden class="fixed inset-0 -z-20">
-      <img src="/hero.jpg" alt="Fondo" class="w-full h-full object-cover opacity-20" />
-      <div class="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/80 to-ink/90"></div>
+    <!-- Fixed hero background for entire page -->
+    <div class="fixed inset-0 -z-20">
+      <img src={hero.imagen} alt="Hero background" class="w-full h-full object-cover opacity-70" />
+      <div class="absolute inset-0 bg-gradient-to-b from-ink/40 to-ink/90"></div>
     </div>
-    <!-- Patrón de grid superpuesto -->
-    <div aria-hidden class="fixed inset-0 -z-10 bg-grid bg-[size:24px_24px] opacity-30"></div>
 
     <Navbar />
 
-    <!-- CONTENEDOR DE STACKING -->
+    <!-- SECCIONES PRINCIPALES -->
     <main class="relative">
-      <!--
-        Scroll stacking: cada pane es sticky y ocupa pantalla completa.
-        El contenedor es "alto" para permitir el apilado.
-      -->
-      <section class="relative h-[400vh]">
-        <!-- Pane 1: HERO -->
-        <div class="stack-pane sticky top-0 h-screen z-[10] w-full">
-          <div class="absolute inset-0 w-full h-full">
-            <img src={hero.imagen} alt="Hero" class="w-full h-full object-cover opacity-70" />
-            <div class="absolute inset-0 bg-gradient-to-b from-ink/40 to-ink/90"></div>
-          </div>
-          <div class="relative z-10 h-full w-full flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-32 pb-20 md:pt-12 md:pb-12">
-            <div class="w-full max-w-7xl mx-auto text-center max-h-[calc(100vh-13rem)] md:max-h-[calc(100vh-6rem)] overflow-y-auto scroll-container py-6">
+      <!-- Sección 1: HERO -->
+      <section id="hero" class="relative min-h-screen py-12">
+          <div class="relative z-10 flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-32 pb-20 md:pt-12 md:pb-12 min-h-screen">
+            <div class="w-full max-w-7xl mx-auto text-center py-6">
               
               <!-- Título principal centrado y vendible -->
               <div class="mb-12 pt-4" data-reveal>
@@ -105,56 +94,214 @@ import { hero, highlights, features, gallery, mapa, contacto, faq, pdfs } from '
           </div>
         </div>
 
-        <!-- Pane 2: CARACTERÍSTICAS -->
-        <div id="caracteristicas" class="stack-pane sticky top-0 h-screen z-[20] w-full">
+      <!-- Sección 2: CARACTERÍSTICAS -->
+      <section id="caracteristicas" class="relative min-h-screen py-20">
           <div class="absolute inset-0 w-full h-full">
-            <img src="/gallery-1.jpg" alt="Características del terreno" class="w-full h-full object-cover opacity-60" />
-            <div class="absolute inset-0 bg-gradient-to-b from-primary/30 via-ink/70 to-ink/90"></div>
-            <div class="absolute inset-0 bg-[linear-gradient(120deg,rgba(22,163,74,.3),rgba(11,18,32,.7))]"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-primary/20 via-ink/80 to-ink/95"></div>
           </div>
-          <div class="relative z-10 h-full w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center pt-24 pb-20 md:pt-8 md:pb-12">
-            <div class="w-full flex flex-col gap-8 max-h-[calc(100vh-11rem)] md:max-h-[calc(100vh-5rem)] overflow-y-auto py-4 scroll-container">
-              <div class="text-center" data-reveal>
-                <h2 class="text-4xl md:text-5xl font-bold text-white mb-2">Potencial y ventajas</h2>
-                <p class="text-white/80 text-lg">El terreno ofrece condiciones ideales para desarrollo con alta demanda en la zona.</p>
-              </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {features.map(f => <GlassCard title={f.title} text={f.text} />)}
+          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center pt-24 pb-20 md:pt-8 md:pb-12 min-h-screen">
+            <div class="w-full flex flex-col gap-8 py-4">
+              <!-- Header mejorado con valor agregado -->
+              <div class="text-center mb-12" data-reveal>
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-primary/30 to-green-500/30 border border-primary/50 text-primary text-sm font-semibold mb-6">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 0l-2 2a1 1 0 101.414 1.414L8 10.414l1.293 1.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                  </svg>
+                  OPORTUNIDAD DE ALTO RENDIMIENTO
                 </div>
-                <div class="glass p-4 md:p-6 backdrop-blur-lg bg-white/15" data-reveal>
-                <h3 class="text-white font-bold text-base md:text-lg mb-4">Resumen</h3>
-                <ul class="space-y-2 text-white/95 text-sm md:text-base">
-                  <li class="flex items-start">
-                    <span class="text-primary mr-2">•</span>
-                    <span>Accesos y vialidades cercanas</span>
-                  </li>
-                  <li class="flex items-start">
-                    <span class="text-primary mr-2">•</span>
-                    <span>Uso de suelo favorable</span>
-                  </li>
-                  <li class="flex items-start">
-                    <span class="text-primary mr-2">•</span>
-                    <span>Entorno natural y turístico</span>
-                  </li>
-                  <li class="flex items-start">
-                    <span class="text-primary mr-2">•</span>
-                    <span>Documentación en regla</span>
-                  </li>
-                </ul>
+                
+                <h2 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+                  <span class="bg-gradient-to-r from-white via-primary/90 to-white bg-clip-text text-transparent block mb-2">
+                    Tu Inversión
+                  </span>
+                  <span class="text-white/95 text-3xl md:text-4xl lg:text-5xl font-semibold">
+                    del Futuro Empieza Aquí
+                  </span>
+                </h2>
+                
+                <p class="text-xl md:text-2xl text-white/90 max-w-4xl mx-auto leading-relaxed">
+                  <span class="text-primary font-bold">10 hectáreas premium</span> en la zona de mayor crecimiento de Quintana Roo. 
+                  <span class="block mt-2 text-lg md:text-xl text-white/80">
+                    Conectividad del Tren Maya + Proximidad a Cancún = <span class="text-primary font-semibold">Plusvalía Garantizada</span>
+                  </span>
+                </p>
+              </div>
+
+              <!-- Grid de beneficios premium -->
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Beneficio 1: ROI -->
+                <div class="glass p-8 backdrop-blur-lg bg-gradient-to-br from-primary/20 to-green-500/10 border border-primary/30 group hover:border-primary/60 transition-all duration-300" data-reveal>
+                  <div class="flex items-center gap-4 mb-6">
+                    <div class="bg-gradient-to-br from-primary to-green-500 p-4 rounded-2xl">
+                      <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="text-2xl font-bold text-white">Retorno Excepcional</h3>
+                      <p class="text-primary font-semibold">ROI proyectado 25-40%</p>
+                    </div>
+                  </div>
+                  <ul class="space-y-3 text-white/90">
+                    <li class="flex items-start gap-3">
+                      <div class="bg-primary w-2 h-2 rounded-full mt-2 flex-shrink-0"></div>
+                      <span>Zona de alta plusvalía por Tren Maya</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                      <div class="bg-primary w-2 h-2 rounded-full mt-2 flex-shrink-0"></div>
+                      <span>Crecimiento urbano acelerado</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                      <div class="bg-primary w-2 h-2 rounded-full mt-2 flex-shrink-0"></div>
+                      <span>Demanda turística en aumento</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Beneficio 2: Ubicación -->
+                <div class="glass p-8 backdrop-blur-lg bg-gradient-to-br from-blue-500/20 to-primary/10 border border-blue-400/30 group hover:border-blue-400/60 transition-all duration-300" data-reveal>
+                  <div class="flex items-center gap-4 mb-6">
+                    <div class="bg-gradient-to-br from-blue-500 to-primary p-4 rounded-2xl">
+                      <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="text-2xl font-bold text-white">Ubicación Estratégica</h3>
+                      <p class="text-blue-400 font-semibold">Punto de conexión clave</p>
+                    </div>
+                  </div>
+                  <ul class="space-y-3 text-white/90">
+                    <li class="flex items-start gap-3">
+                      <div class="bg-blue-400 w-2 h-2 rounded-full mt-2 flex-shrink-0"></div>
+                      <span>25 min de estación Tren Maya</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                      <div class="bg-blue-400 w-2 h-2 rounded-full mt-2 flex-shrink-0"></div>
+                      <span>45 min del centro de Cancún</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                      <div class="bg-blue-400 w-2 h-2 rounded-full mt-2 flex-shrink-0"></div>
+                      <span>35 min del aeropuerto internacional</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Beneficio 3: Seguridad Jurídica -->
+                <div class="glass p-8 backdrop-blur-lg bg-gradient-to-br from-purple-500/20 to-primary/10 border border-purple-400/30 group hover:border-purple-400/60 transition-all duration-300" data-reveal>
+                  <div class="flex items-center gap-4 mb-6">
+                    <div class="bg-gradient-to-br from-purple-500 to-primary p-4 rounded-2xl">
+                      <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="text-2xl font-bold text-white">Seguridad Total</h3>
+                      <p class="text-purple-400 font-semibold">Documentación impecable</p>
+                    </div>
+                  </div>
+                  <ul class="space-y-3 text-white/90">
+                    <li class="flex items-start gap-3">
+                      <div class="bg-purple-400 w-2 h-2 rounded-full mt-2 flex-shrink-0"></div>
+                      <span>Título de propiedad inscrito</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                      <div class="bg-purple-400 w-2 h-2 rounded-full mt-2 flex-shrink-0"></div>
+                      <span>Documentos al corriente</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                      <div class="bg-purple-400 w-2 h-2 rounded-full mt-2 flex-shrink-0"></div>
+                      <span>Respaldo de IAD México</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Potencial de desarrollo -->
+              <div class="glass p-8 md:p-12 backdrop-blur-lg bg-gradient-to-r from-primary/15 to-green-500/15 border border-primary/40 rounded-3xl" data-reveal>
+                <div class="text-center mb-10">
+                  <h3 class="text-3xl md:text-4xl font-bold text-white mb-4 flex items-center justify-center gap-3">
+                    <svg class="w-10 h-10 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                    </svg>
+                    Potencial de Desarrollo Ilimitado
+                  </h3>
+                  <p class="text-xl text-white/90">Múltiples oportunidades de negocio en un solo terreno</p>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                  <div class="text-center p-4 md:p-6 bg-white/10 rounded-2xl group hover:bg-white/15 transition-all">
+                    <div class="bg-gradient-to-br from-green-400 to-primary p-3 md:p-4 rounded-2xl w-12 h-12 md:w-16 md:h-16 mx-auto mb-3 md:mb-4 group-hover:scale-110 transition-transform">
+                      <svg class="w-6 h-6 md:w-8 md:h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="9" stroke-width="2" />
+                        <path d="M3 12h18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M12 3c3 3 3 15 0 18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M12 3c-3 3-3 15 0 18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </div>
+                    <h4 class="text-white font-bold text-base md:text-lg mb-1 md:mb-2">Eco-Turismo</h4>
+                    <p class="text-white/80 text-xs md:text-sm">Cabañas, glamping, tours naturales</p>
+                  </div>
+
+                  <div class="text-center p-4 md:p-6 bg-white/10 rounded-2xl group hover:bg-white/15 transition-all">
+                    <div class="bg-gradient-to-br from-blue-400 to-primary p-3 md:p-4 rounded-2xl w-12 h-12 md:w-16 md:h-16 mx-auto mb-3 md:mb-4 group-hover:scale-110 transition-transform">
+                      <svg class="w-6 h-6 md:w-8 md:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                      </svg>
+                    </div>
+                    <h4 class="text-white font-bold text-base md:text-lg mb-1 md:mb-2">Habitacional</h4>
+                    <p class="text-white/80 text-xs md:text-sm">Desarrollo residencial premium</p>
+                  </div>
+
+                  <div class="text-center p-4 md:p-6 bg-white/10 rounded-2xl group hover:bg-white/15 transition-all">
+                    <div class="bg-gradient-to-br from-purple-400 to-primary p-3 md:p-4 rounded-2xl w-12 h-12 md:w-16 md:h-16 mx-auto mb-3 md:mb-4 group-hover:scale-110 transition-transform">
+                      <svg class="w-6 h-6 md:w-8 md:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                      </svg>
+                    </div>
+                    <h4 class="text-white font-bold text-base md:text-lg mb-1 md:mb-2">Agropecuario</h4>
+                    <p class="text-white/80 text-xs md:text-sm">Agricultura orgánica, ganadería</p>
+                  </div>
+
+                  <div class="text-center p-4 md:p-6 bg-white/10 rounded-2xl group hover:bg-white/15 transition-all">
+                    <div class="bg-gradient-to-br from-amber-400 to-primary p-3 md:p-4 rounded-2xl w-12 h-12 md:w-16 md:h-16 mx-auto mb-3 md:mb-4 group-hover:scale-110 transition-transform">
+                      <svg class="w-6 h-6 md:w-8 md:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                      </svg>
+                    </div>
+                    <h4 class="text-white font-bold text-base md:text-lg mb-1 md:mb-2">Energía Renovable</h4>
+                    <p class="text-white/80 text-xs md:text-sm">Solar, eólica, sustentabilidad</p>
+                  </div>
+                </div>
+
+                <!-- Call to action integrado -->
+                <div class="mt-10 text-center">
+                  <div class="inline-flex flex-col sm:flex-row items-center gap-4 glass p-6 rounded-2xl bg-gradient-to-r from-primary/30 to-green-500/30 border border-primary/50">
+                    <div class="text-center sm:text-left">
+                      <p class="text-white font-bold text-lg mb-1">¿Listo para multiplicar tu capital?</p>
+                      <p class="text-white/80 text-sm">Esta oportunidad no estará disponible por mucho tiempo</p>
+                    </div>
+                    <a href="#contacto" class="px-8 py-4 bg-gradient-to-r from-primary to-green-600 text-ink font-bold rounded-xl hover:shadow-lg hover:shadow-primary/25 transition-all transform hover:scale-105 flex items-center gap-2 whitespace-nowrap">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                      </svg>
+                      Asegurar Inversión
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Pane 3: GALERÍA -->
-        <div id="galeria" class="stack-pane sticky top-0 h-screen z-[30] w-full">
+      <!-- Sección 3: GALERÍA -->
+      <section id="galeria" class="relative min-h-screen py-20">
           <div class="absolute inset-0 w-full h-full">
-            <div class="w-full h-full bg-ink"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/85 to-ink/95"></div>
           </div>
-          <div class="relative z-10 h-full w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center pt-24 pb-16 md:pt-8 md:pb-8">
-            <div class="w-full flex flex-col gap-8 max-h-[calc(100vh-11rem)] md:max-h-[calc(100vh-5rem)] overflow-y-auto scroll-container py-4">
+          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center pt-24 pb-16 md:pt-8 md:pb-8 min-h-screen">
+            <div class="w-full flex flex-col gap-8 py-4">
               <div class="text-center md:pt-8" data-reveal>
                 <h2 class="text-4xl md:text-5xl font-bold text-white mb-2">Galería</h2>
                 <p class="text-white/80 text-lg">Explora las características del terreno</p>
@@ -205,10 +352,9 @@ import { hero, highlights, features, gallery, mapa, contacto, faq, pdfs } from '
               </div>
             </div>
           </div>
-        </div>
       </section>
 
-      <!-- SECCIONES NORMALES (post-stacking) -->
+      <!-- SECCIONES ADICIONALES -->
       <section id="ubicacion" class="relative z-0 py-24">
         <!-- Fondo con gradiente -->
         <div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/10"></div>
@@ -408,8 +554,13 @@ import { hero, highlights, features, gallery, mapa, contacto, faq, pdfs } from '
                   <h4 class="text-white font-bold text-lg mb-2">¿Quieres conocer el terreno?</h4>
                   <p class="text-white/90 text-sm mb-4">Organizamos visitas guiadas para que puedas evaluar personalmente la ubicación</p>
                   <a href="#contacto" class="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a1 1 0 011-1h6a1 1 0 011 1v4m-6 9l4-4m0 0l4-4m-4 4H3"></path>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+                      <!-- Calendar frame -->
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 7V3M16 7V3M3 9h18M5 21h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z" />
+                      <!-- Check mark -->
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 14l2 2 4-4" />
                     </svg>
                     Agendar visita
                   </a>
@@ -665,8 +816,8 @@ import { hero, highlights, features, gallery, mapa, contacto, faq, pdfs } from '
 
     <script type="module" src="/_astro/empty.js"></script>
     <script type="module">
-      import { mountReveals, mountStacking } from '/src/scripts/reveal.ts';
-      mountReveals(); mountStacking();
+      import { mountReveals } from '/src/scripts/reveal.ts';
+      mountReveals();
       
       // Aplica animación a elementos revelados
       document.addEventListener('DOMContentLoaded', () => {
@@ -683,97 +834,7 @@ import { hero, highlights, features, gallery, mapa, contacto, faq, pdfs } from '
         },{threshold:.15});
         document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
 
-        // Control de scroll interno por sección
-        const stackPanes = document.querySelectorAll('.stack-pane');
-        const scrollContainers = document.querySelectorAll('.scroll-container');
-        let currentActivePane = null;
-
-        function updateScrollState() {
-          const viewportHeight = window.innerHeight;
-          const scrollY = window.scrollY;
-          
-          stackPanes.forEach((pane, index) => {
-            const rect = pane.getBoundingClientRect();
-            const isAtTop = rect.top <= 50 && rect.bottom >= viewportHeight * 0.5;
-            
-            if (isAtTop && currentActivePane !== pane) {
-              currentActivePane = pane;
-              
-              // Actualizar estado de todos los contenedores
-              scrollContainers.forEach(container => {
-                if (pane.contains(container)) {
-                  container.classList.add('scroll-enabled');
-                  container.style.overflowY = 'auto';
-                } else {
-                  container.classList.remove('scroll-enabled');
-                  container.style.overflowY = 'hidden';
-                }
-              });
-            }
-          });
-        }
-
-        // Escuchar scroll y resize
-        let scrollTimeout;
-        window.addEventListener('scroll', () => {
-          clearTimeout(scrollTimeout);
-          scrollTimeout = setTimeout(updateScrollState, 10);
-        });
-        
-        window.addEventListener('resize', updateScrollState);
-        
-        // Inicial
-        updateScrollState();
-
-        // Control inteligente de scroll en contenedores
-        scrollContainers.forEach(container => {
-          container.addEventListener('wheel', (e) => {
-            if (!container.classList.contains('scroll-enabled')) {
-              // Si el contenedor no está activo, prevenir solo su scroll interno
-              // pero permitir que el scroll continúe en la página
-              e.stopPropagation();
-              return;
-            }
-            
-            // Si está activo, verificar si necesitamos pasar el scroll a la página
-            const { scrollTop, scrollHeight, clientHeight } = container;
-            const isAtTop = scrollTop === 0;
-            const isAtBottom = scrollTop + clientHeight >= scrollHeight - 1;
-            
-            // Si scroll hacia arriba y estamos al top, o scroll hacia abajo y estamos al bottom
-            // permitir que el scroll pase a la página
-            if ((e.deltaY < 0 && isAtTop) || (e.deltaY > 0 && isAtBottom)) {
-              // No prevenir, permitir scroll de página
-              return;
-            }
-          }, { passive: false });
-
-          container.addEventListener('touchstart', (e) => {
-            if (!container.classList.contains('scroll-enabled')) {
-              container.startY = e.touches[0].clientY;
-            }
-          }, { passive: true });
-
-          container.addEventListener('touchmove', (e) => {
-            if (!container.classList.contains('scroll-enabled')) {
-              e.stopPropagation();
-              return;
-            }
-            
-            // Lógica similar para touch
-            const { scrollTop, scrollHeight, clientHeight } = container;
-            const isAtTop = scrollTop === 0;
-            const isAtBottom = scrollTop + clientHeight >= scrollHeight - 1;
-            const currentY = e.touches[0].clientY;
-            const deltaY = container.startY - currentY;
-            
-            if ((deltaY < 0 && isAtTop) || (deltaY > 0 && isAtBottom)) {
-              return;
-            }
-            
-            container.startY = currentY;
-          }, { passive: false });
-        });
+        // Scroll suave entre secciones ya está habilitado por clase scroll-smooth en html
 
         // Funciones para el modal de imágenes
         window.openImageModal = function(src, title) {
@@ -810,49 +871,7 @@ import { hero, highlights, features, gallery, mapa, contacto, faq, pdfs } from '
     </script>
 
     <style>
-      /* Ajustes específicos del stacking */
-      .stack-pane { 
-        will-change: transform;
-        position: sticky;
-        top: 0;
-        height: 100vh;
-        isolation: isolate;
-        contain: layout style paint;
-      }
-      
-      /* Control de scroll interno */
-      .scroll-container {
-        transition: opacity 0.3s ease;
-      }
-      
-      .scroll-container:not(.scroll-enabled) {
-        opacity: 0.95;
-      }
-      
-      .scroll-container.scroll-enabled {
-        opacity: 1;
-      }
-      
-      /* Indicador visual sutil para sección activa */
-      .scroll-container.scroll-enabled::-webkit-scrollbar {
-        width: 6px;
-      }
-      
-      .scroll-container.scroll-enabled::-webkit-scrollbar-track {
-        background: rgba(255, 255, 255, 0.1);
-        border-radius: 3px;
-      }
-      
-      .scroll-container.scroll-enabled::-webkit-scrollbar-thumb {
-        background: rgba(22, 163, 74, 0.6);
-        border-radius: 3px;
-      }
-      
-      .scroll-container.scroll-enabled::-webkit-scrollbar-thumb:hover {
-        background: rgba(22, 163, 74, 0.8);
-      }
-      
-      /* Evita saltos de scroll en iOS */
+      /* Ajustes generales de scroll */
       html, body { height: 100%; }
     </style>
   </body>
